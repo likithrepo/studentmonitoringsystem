@@ -1,0 +1,150 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+  background: linear-gradient(135deg, #eff6ff 0%, #e0e7ff 100%);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 24rem;
+  padding: var(--space-2xl) var(--space-xl);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.login-card__title {
+  font-size: 1.375rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--color-text);
+}
+
+.login-card__subtitle {
+  margin: var(--space-xs) 0 var(--space-xl);
+  text-align: center;
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.form-field label {
+  margin-bottom: 0.375rem;
+}
+
+.form-field input[aria-invalid='true'] {
+  border-color: var(--color-danger);
+}
+
+.form-field input[aria-invalid='true']:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+
+.form-error {
+  margin-top: 0.375rem;
+  font-size: 0.8125rem;
+  color: var(--color-danger);
+}
+
+.form-banner {
+  padding: 0.625rem var(--space-md);
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  color: #b91c1c;
+}
+
+.login-form__submit {
+  width: 100%;
+  margin-top: var(--space-sm);
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.login-card--wide {
+  max-width: 30rem;
+}
+
+.login-card__footer {
+  margin-top: var(--space-lg);
+  text-align: center;
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+}
+
+.login-card__footer a {
+  color: var(--color-primary-dark);
+  font-weight: 600;
+}
+
+.login-card__footer--tight {
+  margin-top: var(--space-sm);
+}
+
+.login-card__action {
+  display: flex;
+  text-decoration: none;
+}
+
+.form-field__label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* The role picker spans the card */
+.login-form .segmented {
+  display: flex;
+}
+
+.login-form .segmented__option {
+  flex: 1;
+  text-align: center;
+}
+
+.login-form__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.login-form__group legend {
+  padding: 0 var(--space-xs);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.login-form__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+@media (max-width: 480px) {
+  .login-form__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .login-page {
+    align-items: flex-start;
+    padding-top: var(--space-xl);
+  }
+
+  .login-card {
+    padding: var(--space-xl) var(--space-lg);
+    box-shadow: var(--shadow-md);
+  }
+}

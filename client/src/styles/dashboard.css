@@ -1,0 +1,226 @@
+.dashboard {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-header {
+  margin-bottom: var(--space-lg);
+}
+
+.page-header h1 {
+  font-size: 1.5rem;
+}
+
+.page-header__subtitle {
+  margin-top: var(--space-xs);
+  color: var(--color-text-muted);
+}
+
+.dashboard__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  transition: opacity 0.15s;
+}
+
+.dashboard__content.is-refreshing {
+  opacity: 0.6;
+}
+
+.dashboard-note {
+  color: var(--color-text-muted);
+}
+
+.dashboard-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+  padding: var(--space-md);
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: var(--radius-md);
+  color: #b91c1c;
+}
+
+/* ─── Stat cards ─────────────────────────────────────────────────────────── */
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-md);
+}
+
+.stat-card {
+  padding: var(--space-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left-width: 4px;
+  border-left-color: var(--color-primary);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-card--success { border-left-color: var(--color-success); }
+.stat-card--warning { border-left-color: var(--color-warning); }
+.stat-card--danger  { border-left-color: var(--color-danger); }
+
+.stat-card__label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+}
+
+.stat-card__value {
+  margin-top: var(--space-sm);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-text);
+}
+
+.stat-card__hint {
+  margin-top: var(--space-xs);
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+/* ─── Charts ─────────────────────────────────────────────────────────────── */
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.chart-grid--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.chart-card {
+  min-width: 0; /* lets the chart shrink inside a grid cell instead of overflowing */
+  padding: var(--space-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.chart-card__title {
+  margin-bottom: var(--space-md);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.chart-card__body {
+  height: 280px;
+}
+
+.chart-card__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 8rem;
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
+/* ─── Parent: child selector + alert list ────────────────────────────────── */
+
+.child-select {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.child-select label {
+  margin: 0;
+  font-weight: 600;
+}
+
+.child-select select {
+  width: auto;
+  min-width: 16rem;
+  max-width: 100%;
+}
+
+.alert-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.alert-item {
+  padding: 0.75rem var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.alert-item--unread {
+  background: var(--color-primary-light);
+  border-color: #bfdbfe;
+}
+
+.alert-item__head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.alert-item__new {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+}
+
+.alert-item__time {
+  margin-left: auto;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.alert-item__message {
+  margin-top: var(--space-xs);
+  font-size: 0.9375rem;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+  .chart-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .stat-card__value {
+    font-size: 1.625rem;
+  }
+
+  .chart-card,
+  .stat-card {
+    padding: var(--space-md);
+  }
+
+  .chart-card__body {
+    height: 240px;
+  }
+
+  .child-select select {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .alert-item__time {
+    margin-left: 0;
+    width: 100%;
+  }
+}
