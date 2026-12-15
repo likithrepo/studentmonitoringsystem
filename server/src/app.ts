@@ -22,7 +22,10 @@ const app = express()
 app.use(helmet())
 app.use(
   cors({
-    origin: env.CLIENT_URL,
+     origin: [
+    'http://localhost:5173',
+    'https://studentmonitoringsystem-1.onrender.com'
+  ],
     credentials: true, // lets the browser send the refresh cookie
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
   })
