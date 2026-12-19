@@ -8,7 +8,7 @@ import { useAuth } from '../hooks/useAuth'
 import type { SignupRole } from '../types'
 import { todayLocalIso } from '../utils/calendar'
 import { emptySignup, validateSignup, type SignupErrors, type SignupValues } from '../utils/validation'
-import '../styles/signup.css'
+import '../styles/login.css'
 
 const ROLE_OPTIONS: readonly SegmentOption<SignupRole>[] = [
   { value: 'student', label: 'Student' },
@@ -81,7 +81,7 @@ const SignupPage = () => {
 
   if (submittedEmail) {
     return (
-      <main className="login-page signup-page">
+      <main className="login-page">
         <div className="login-card login-card--wide" role="status">
           <h1 className="login-card__title">Request submitted</h1>
           <p className="login-card__subtitle">
@@ -97,15 +97,10 @@ const SignupPage = () => {
   }
 
   return (
-    <main className="login-page signup-page">
+    <main className="login-page">
       <div className="login-card login-card--wide">
-        <header className="signup-card__header">
-          <span className="signup-card__eyebrow">Join your school community</span>
-          <h1 className="login-card__title">Create an account</h1>
-          <p className="login-card__subtitle">
-            An administrator approves every new account before it can be used.
-          </p>
-        </header>
+        <h1 className="login-card__title">Create an account</h1>
+        <p className="login-card__subtitle">An administrator approves every new account before it can be used.</p>
 
         <form onSubmit={handleSubmit} noValidate className="login-form">
           {submitError && (
